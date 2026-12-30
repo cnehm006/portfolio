@@ -1,5 +1,5 @@
-# Portfolio v2
+# Chafic Nehme
 
-Static portfolio preview hosted on GitHub Pages.
+[Open the portfolio](https://cnehm006.github.io/portfolio/)
 
-The site is served from `/portfolio-v2/`. The activity feeds and leaderboard use captured responses. Live submissions require a backend.
+[Sticker credits](STICKER-ARTWORK.md)
