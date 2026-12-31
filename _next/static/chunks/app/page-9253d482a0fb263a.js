@@ -64,6 +64,7 @@
       },
       tube: d => line(d, 'none', [tubeWidth, tubeWidth - 2]),
       shifted: (x, y) => pen(ink, paper, scale, originX + x * scale, originY + y * scale),
+      place: (x, y, sprite) => group(`translate(${gridX(x)} ${gridY(y)})`, sprite),
     };
   }
 
@@ -95,10 +96,8 @@
           + mark(2, 13.25, 0.5, 0.5) + mark(12, 13.25, 0.5, 0.5);
         break;
       case 'apple':
-        drawing = outline('M1 5H2V3.5H5V4H8.5V3.5H11.5V4.5H13V6H14V10H13V12H12V13.5H10V14H7.5V13.5H5.5V14H3.5V13H2V11.5H1V9.5H0.5V6H1Z', '#d85c4a')
-          + detail('M6.75 4V1.5H8V0.5') + outline('M8 2.5V1.5H10V0.5H12V2H10.5V3H8Z', '#719a63')
-          + highlight(2.5, 6.25, 1, 2) + highlight(3.5, 5.25, 1.5, 1)
-          + mark(11.5, 10.5, 1, 1) + mark(10.5, 11.5, 1, 1);
+        // Move the whole tile with the trunk, keeping the original pixels intact.
+        drawing = draw.place(x + 1, y + 1, apple());
         break;
       default:
         return '';
@@ -194,7 +193,7 @@
       tip = { x: join(51, x - 2, reachProgress), y: join(29, y + 2, reachProgress) };
     } else if (chewing) {
       tip = { x: chewStep === 0 ? 39 : 44, y: chewStep === 0 ? 26 : 32 };
-      if (chewStep === 0) prop = { kind: 'apple', x: 34, y: 17 };
+      if (chewStep === 0) prop = { kind: 'apple', x: 34, y: 21 };
     } else if (yawning || hoppingToBed) {
       tip = { x: 51, y: yawnWide || hoppingToBed ? 20 : 25 };
     } else if (asleep) {
@@ -330,8 +329,35 @@
         pose({ action: 'run', frame, ink, paper, loaderFrame: true }))).join('');
   }
 
+  // The 16x16 tile from the original portfolio, in its original paint order.
+  const appleTile = [
+    [7, 1, 2, 3, '#5c3820'],
+    [9, 1, 3, 2, '#22c55e'],
+    [10, 0, 2, 1, '#4ade80'],
+    [4, 3, 3, 1, '#231212'],
+    [9, 3, 3, 1, '#231212'],
+    [2, 4, 2, 1, '#231212'],
+    [12, 4, 2, 1, '#231212'],
+    [1, 5, 1, 6, '#231212'],
+    [14, 5, 1, 6, '#231212'],
+    [2, 11, 1, 2, '#231212'],
+    [13, 11, 1, 2, '#231212'],
+    [3, 13, 2, 1, '#231212'],
+    [11, 13, 2, 1, '#231212'],
+    [5, 14, 6, 1, '#231212'],
+    [4, 4, 8, 1, '#e11d48'],
+    [2, 5, 12, 6, '#e11d48'],
+    [3, 11, 10, 2, '#e11d48'],
+    [5, 13, 6, 1, '#be123c'],
+    [12, 6, 2, 5, '#be123c'],
+    [10, 11, 3, 2, '#be123c'],
+    [7, 4, 2, 1, '#9f1239'],
+    [4, 5, 2, 2, '#fda4af'],
+    [3, 6, 1, 2, '#fda4af'],
+    [4, 7, 1, 1, '#ffffff'],
+  ].map(cell => rect(...cell)).join('');
   function apple() {
-    return drawProp('apple', 0, 0, pen('#141414', '#f2f2f2', 0.875, 1, 0.5));
+    return appleTile;
   }
 
   const elephantSprite = Object.freeze({ pose, runStrip, apple });
